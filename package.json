@@ -1,0 +1,23 @@
+{
+  "name": "contextlens-for-jira",
+  "version": "3.7.0",
+  "private": true,
+  "description": "ContextLens for Jira — Forge issue context brief: summary, acceptance criteria, related work, gaps and risks (Codegeist 2026)",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test src/core/__tests__/contextEngine.test.js src/__tests__/index.contract.test.js",
+    "check": "node --check src/index.js && node --check src/core/contextEngine.js && node --check src/core/mockData.js && node --check src/core/twgClient.js && node --check static/frontend/app.js && node --check src/core/__tests__/contextEngine.test.js && node --check src/__tests__/index.contract.test.js",
+    "lint": "npm run check"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/kvs": "2.1.5",
+    "@forge/resolver": "latest"
+  },
+  "devDependencies": {
+    "@forge/cli": "latest"
+  }
+}

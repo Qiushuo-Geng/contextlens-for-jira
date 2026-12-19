@@ -1,0 +1,98 @@
+{
+  "issueKey": "API-412",
+  "status": "In Progress",
+  "assignee": "Mina Chen",
+  "reporter": "Omar Haddad",
+  "labels": [
+    "api",
+    "reliability",
+    "v2"
+  ],
+  "summary": "Add rate limiting to public API v2",
+  "tldr": "Add rate limiting to public API v2 — Public API v2 currently allows unlimited requests. Add a per-IP rate limit of 100 requests/minute and return a 429 response with a Retry-After header. 429 is returned with a Retry-After header when the limit is exceeded Current quota usage is…",
+  "decisions": [
+    {
+      "text": "Decision: we will use a token-bucket implementation keyed by client IP.",
+      "author": "Mina Chen",
+      "created": "2026-12-01T09:15:00Z"
+    },
+    {
+      "text": "Agreed with Omar that 429 + Retry-After is the required behavior.",
+      "author": "Mina Chen",
+      "created": "2026-12-01T09:15:00Z"
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "ac-1",
+      "source": "explicit",
+      "text": "429 is returned with a Retry-After header when the limit is exceeded",
+      "status": "unknown"
+    },
+    {
+      "id": "ac-2",
+      "source": "explicit",
+      "text": "Current quota usage is exposed in the response metadata",
+      "status": "unknown"
+    },
+    {
+      "id": "ac-3",
+      "source": "explicit",
+      "text": "Existing sessions survive throttling",
+      "status": "unknown"
+    },
+    {
+      "id": "ac-candidate-1",
+      "source": "candidate",
+      "text": "Add a per-IP rate limit of 100 requests/minute and return a 429 response with a Retry-After header",
+      "status": "unknown"
+    }
+  ],
+  "subtaskSuggestions": [
+    {
+      "id": "subtask-1",
+      "title": "429 is returned with a Retry-After header when the limit is exceeded",
+      "fromCriterion": "ac-1"
+    },
+    {
+      "id": "subtask-2",
+      "title": "Current quota usage is exposed in the response metadata",
+      "fromCriterion": "ac-2"
+    },
+    {
+      "id": "subtask-3",
+      "title": "Existing sessions survive throttling",
+      "fromCriterion": "ac-3"
+    }
+  ],
+  "contextCards": {
+    "linkedIssues": [
+      {
+        "key": "API-380",
+        "summary": "API v2 authentication flow",
+        "status": "Done"
+      },
+      {
+        "key": "API-399",
+        "summary": "API gateway observability",
+        "status": "In Progress"
+      }
+    ],
+    "linkedPages": [
+      {
+        "title": "API v2 design notes",
+        "url": "/wiki/api-v2-design"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "code": "OVERDUE",
+      "severity": "block",
+      "message": "Due date 2026-12-10 is already overdue."
+    }
+  ],
+  "generatedAt": "2026-12-19T06:57:15.832Z",
+  "fallback": true,
+  "fallbackReason": "Bundled sample issue — live Jira API was not reached."
+}
